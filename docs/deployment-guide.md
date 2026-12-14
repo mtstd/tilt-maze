@@ -5,7 +5,7 @@
 Every push to `main` runs [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml):
 lint (zero warnings), type check, unit tests, then the Playwright smoke test, whose web server
 runs the production build that is deployed, then a deploy to GitHub Pages at
-<https://tiennm99dev.github.io/tilt-maze/>. A failed gate stops the deploy, and Pages keeps
+<https://mtstd.github.io/tilt-maze/>. A failed gate stops the deploy, and Pages keeps
 serving the last good build. When the smoke test fails, its traces and screenshots are
 uploaded as the `playwright-test-results` artifact (kept 7 days); open a trace with
 `npx playwright show-trace <file>.zip`.

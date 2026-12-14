@@ -3,7 +3,7 @@
 Tilt your phone to roll a marble through a 3D maze to the green ring. Shake hard and the marble
 jumps: over an inner wall if you are lucky, off the edge of the board if you are not.
 
-**Play it:** <https://tiennm99dev.github.io/tilt-maze/>
+**Play it:** <https://mtstd.github.io/tilt-maze/>
 
 ## How to play
 
