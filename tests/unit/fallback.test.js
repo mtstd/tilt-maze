@@ -110,6 +110,21 @@ describe('keys', () => {
   });
 });
 
+describe('aboutme widget', () => {
+  it('leaves Space and handled arrow keys to the focused widget', () => {
+    const space = key({ code: 'Space', key: ' ' });
+    Object.defineProperty(space, 'target', { value: { localName: 'aboutme-widget' } });
+    win.dispatchEvent(space);
+    expect(space.defaultPrevented).toBe(false);
+    expect(onShake).not.toHaveBeenCalled();
+
+    const arrow = key({ code: 'ArrowRight', key: 'ArrowRight' });
+    arrow.preventDefault();
+    win.dispatchEvent(arrow);
+    expect(controls.target()).toBeNull();
+  });
+});
+
 describe('drag', () => {
   it('clamps the tilt to the maximum radius', () => {
     // Full tilt at min(1000, 800) * 0.25 = 200 px.

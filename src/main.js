@@ -7,7 +7,7 @@
 import './styles.css';
 import { createSfx } from './audio/sfx.js';
 import { createStateMachine } from './game/state-machine.js';
-import { isEditable } from './input/fallback.js';
+import { isEditable, isWidget } from './input/fallback.js';
 import { createSensors, createWakeLock } from './input/sensors.js';
 import { campaignLevel, endlessLevel } from './level/levels.js';
 import { createStorage } from './storage.js';
@@ -432,6 +432,7 @@ fsm.onChange((to) => {
 // and settings dialogs, like their Back buttons.
 window.addEventListener('keydown', (e) => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'Escape' && isWidget(e.target)) return;
   const s = fsm.state;
   // Checked before the form-field guard: settings holds only a slider and a
   // checkbox, where Escape does nothing, so it closes even with one focused.

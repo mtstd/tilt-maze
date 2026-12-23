@@ -59,6 +59,15 @@ export function isEditable(target) {
 }
 
 /**
+ * Keys pressed while the aboutme widget has focus are its own: Space or Enter
+ * opens it, the arrow keys step through its links and Escape closes it.
+ * @param {EventTarget | null} target
+ */
+export function isWidget(target) {
+  return /** @type {Partial<Element> | null} */ (target)?.localName === 'aboutme-widget';
+}
+
+/**
  * @param {object} options
  * @param {HTMLElement} options.surface Element that receives pointer drags.
  * @param {number} options.phoneMaxDeg Tilt produced by a full key press or drag.
@@ -78,7 +87,9 @@ export function createFallbackControls({ surface, phoneMaxDeg, dragFullTiltFract
     // Menus keep the browser's own keys (Space presses the focused button),
     // and modifier chords stay browser shortcuts such as Ctrl+S or Cmd+D.
     if (!keysEnabled || e.ctrlKey || e.metaKey || e.altKey || isEditable(e.target)) return;
+    if (e.defaultPrevented) return;
     if (e.code === 'Space' || e.key === ' ') {
+      if (isWidget(e.target)) return;
       e.preventDefault();
       if (!e.repeat) onShake();
       return;
